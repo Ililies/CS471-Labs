@@ -1,6 +1,7 @@
 
 from django.shortcuts import render
-from .models import Book
+from .models import Book, Address, Student
+from django.db.models import Q, Count, Sum, Avg, Max, Min
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -109,3 +110,72 @@ def complex_query(request):
             request,
             'bookmodule/index.html'
         )
+    
+    # Lab 8 - Task 1
+def lab8_task1(request):
+    books = Book.objects.filter(Q(price__lte=80))
+
+    return render(request, 'bookmodule/lab8/task1.html', {
+        'books': books
+    })
+
+
+# Lab 8 - Task 2
+def lab8_task2(request):
+    books = Book.objects.filter(
+        Q(edition__gt=3) &
+        (Q(title__icontains='qu') |
+         Q(author__icontains='qu'))
+    )
+
+    return render(request, 'bookmodule/lab8/task2.html', {
+        'books': books
+    })
+
+
+# Lab 8 - Task 3
+def lab8_task3(request):
+    books = Book.objects.filter(
+        ~Q(edition__gt=3) &
+        (~Q(title__icontains='qu') |
+         ~Q(author__icontains='qu'))
+    )
+
+    return render(request, 'bookmodule/lab8/task3.html', {
+        'books': books
+    })
+
+
+# Lab 8 - Task 4
+def lab8_task4(request):
+    books = Book.objects.all().order_by('title')
+
+    return render(request, 'bookmodule/lab8/task4.html', {
+        'books': books
+    })
+
+
+# Lab 8 - Task 5
+def lab8_task5(request):
+    stats = Book.objects.aggregate(
+        total_books=Count('id'),
+        total_price=Sum('price'),
+        average_price=Avg('price'),
+        max_price=Max('price'),
+        min_price=Min('price')
+    )
+
+    return render(request, 'bookmodule/lab8/task5.html', {
+        'stats': stats
+    })
+
+# Lab 8 - Task 7
+def lab8_task7(request):
+
+    cities = Address.objects.values('city').annotate(
+        student_count=Count('student')
+    ).order_by('city')
+
+    return render(request, 'bookmodule/lab8/task7.html', {
+        'cities': cities
+    })
