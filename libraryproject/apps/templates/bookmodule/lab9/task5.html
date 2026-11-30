@@ -1,0 +1,45 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 9 - Task 5{% endblock title %}
+
+{% block content %}
+
+{% include "bookmodule/lab9/style.html" %}
+
+<h1>Task 5 - Highly Rated Books</h1>
+
+<p>Books with rating greater than or equal to 4</p>
+
+<table>
+    <tr>
+        <th>Publisher</th>
+        <th>High Rated Count</th>
+        <th>Book Name</th>
+        <th>Quantity</th>
+        <th>Rating</th>
+    </tr>
+
+    {% for p in publishers %}
+
+        {% for book in p.high_books %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.high_count }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.quantity }}</td>
+            <td>{{ book.rating }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>0</td>
+            <td colspan="3">No highly rated books</td>
+        </tr>
+
+        {% endfor %}
+
+    {% endfor %}
+</table>
+
+{% endblock content %}

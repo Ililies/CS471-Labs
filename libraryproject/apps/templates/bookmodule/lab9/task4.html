@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 9 - Task 4{% endblock title %}
+
+{% block content %}
+
+{% include "bookmodule/lab9/style.html" %}
+
+<h1>Task 4 - Publisher Price Statistics</h1>
+
+<table>
+    <tr>
+        <th>Publisher</th>
+        <th>Average Price</th>
+        <th>Minimum Price</th>
+        <th>Maximum Price</th>
+    </tr>
+
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.avg_price|floatformat:2 }}</td>
+        <td>{{ p.min_price|floatformat:2 }}</td>
+        <td>{{ p.max_price|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

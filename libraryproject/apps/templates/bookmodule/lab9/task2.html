@@ -1,0 +1,27 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 9 - Task 2{% endblock title %}
+
+{% block content %}
+
+{% include "bookmodule/lab9/style.html" %}
+
+<h1>Task 2 - Total Stock per Publisher</h1>
+
+<table>
+    <tr>
+        <th>Publisher</th>
+        <th>Location</th>
+        <th>Total Stock</th>
+    </tr>
+
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.location }}</td>
+        <td>{{ p.total_stock }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

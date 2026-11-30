@@ -1,0 +1,27 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 9 - Task 6{% endblock title %}
+
+{% block content %}
+
+{% include "bookmodule/lab9/style.html" %}
+
+<h1>Task 6 - Filtered Book Count</h1>
+
+<p>Price greater than 50 and quantity between 1 and 4</p>
+
+<table>
+    <tr>
+        <th>Publisher</th>
+        <th>Number of Matching Books</th>
+    </tr>
+
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.book_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

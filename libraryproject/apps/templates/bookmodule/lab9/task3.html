@@ -1,0 +1,27 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Lab 9 - Task 3{% endblock title %}
+
+{% block content %}
+
+{% include "bookmodule/lab9/style.html" %}
+
+<h1>Task 3 - Oldest Book per Publisher</h1>
+
+<table>
+    <tr>
+        <th>Publisher</th>
+        <th>Oldest Book</th>
+        <th>Publication Date</th>
+    </tr>
+
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.oldest_title|default_if_none:"No books" }}</td>
+        <td>{{ p.oldest_date|date:"Y-m-d" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}
