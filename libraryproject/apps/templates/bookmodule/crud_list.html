@@ -1,0 +1,50 @@
+<h1>Book List - Part {{ part }}</h1>
+
+{% if part == 1 %}
+    <a href="{% url 'part1_addbook' %}">Add New Book</a>
+{% else %}
+    <a href="{% url 'part2_addbook' %}">Add New Book</a>
+{% endif %}
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Edition</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.price }}</td>
+        <td>{{ book.edition }}</td>
+
+        <td>
+            {% if part == 1 %}
+
+            <a href="{% url 'part1_editbook' book.id %}">Edit</a>
+
+            <form method="post" action="{% url 'part1_deletebook' book.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+
+            {% else %}
+
+            <a href="{% url 'part2_editbook' book.id %}">Edit</a>
+
+            <form method="post" action="{% url 'part2_deletebook' book.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

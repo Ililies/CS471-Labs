@@ -28,4 +28,17 @@ path('lab9/task3', views.lab9_task3, name='lab9_task3'),
 path('lab9/task4', views.lab9_task4, name='lab9_task4'),
 path('lab9/task5', views.lab9_task5, name='lab9_task5'),
 path('lab9/task6', views.lab9_task6, name='lab9_task6'),
+# Lab 10 - Part 1
+
+path('lab9_part1/listbooks', views.lab9_part1_listbooks, name='part1_listbooks'),
+path('lab9_part1/addbook', views.lab9_part1_addbook, name='part1_addbook'),
+path('lab9_part1/editbook/<int:id>', views.lab9_part1_editbook, name='part1_editbook'),
+path('lab9_part1/deletebook/<int:id>', views.lab9_part1_deletebook, name='part1_deletebook'),
+
+# Lab 10 - Part 2
+
+path('lab9_part2/listbooks', views.lab9_part2_listbooks, name='part2_listbooks'),
+path('lab9_part2/addbook', views.lab9_part2_addbook, name='part2_addbook'),
+path('lab9_part2/editbook/<int:id>', views.lab9_part2_editbook, name='part2_editbook'),
+path('lab9_part2/deletebook/<int:id>', views.lab9_part2_deletebook, name='part2_deletebook'),
 ]

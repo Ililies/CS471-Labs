@@ -1,0 +1,29 @@
+<h1>Book Form - Part 1</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        Title:
+        <input type="text" name="title" value="{{ book.title }}" required>
+    </p>
+
+    <p>
+        Author:
+        <input type="text" name="author" value="{{ book.author }}" required>
+    </p>
+
+    <p>
+        Price:
+        <input type="number" step="any" name="price" value="{{ book.price }}" required>
+    </p>
+
+    <p>
+        Edition:
+        <input type="number" name="edition" value="{{ book.edition }}" required>
+    </p>
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'part1_listbooks' %}">Back</a>
